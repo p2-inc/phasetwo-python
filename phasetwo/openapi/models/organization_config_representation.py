@@ -66,6 +66,11 @@ class OrganizationConfigRepresentation(BaseModel):
         description="Realm-level feature flag that turns on per-organization SCIM 2.0 provisioning. When false (the default) the organization SCIM configuration endpoints under `/{realm}/orgs/{orgId}/scim` return 404 and the SCIM tab is hidden in the Admin UI. ",
         alias="scimEnabled",
     )
+    switch_organization_tokens_enabled: Optional[StrictBool] = Field(
+        default=True,
+        description="Whether `PUT /{realm}/users/switch-organization` may return a token set. When false, every switch returns 204 with no tokens, whatever the `tokens` query parameter says. This opts the realm into the behavior that becomes the only one in the Keycloak 27 release. Leaving the field out of a config update keeps the current value. ",
+        alias="switchOrganizationTokensEnabled",
+    )
     __properties: ClassVar[List[str]] = [
         "createAdminUser",
         "sharedIdps",
@@ -75,6 +80,7 @@ class OrganizationConfigRepresentation(BaseModel):
         "defaultSyncMode",
         "attributes",
         "scimEnabled",
+        "switchOrganizationTokensEnabled",
     ]
 
     model_config = ConfigDict(
@@ -135,6 +141,11 @@ class OrganizationConfigRepresentation(BaseModel):
                 "defaultSyncMode": obj.get("defaultSyncMode"),
                 "attributes": obj.get("attributes"),
                 "scimEnabled": obj.get("scimEnabled"),
+                "switchOrganizationTokensEnabled": obj.get(
+                    "switchOrganizationTokensEnabled"
+                )
+                if obj.get("switchOrganizationTokensEnabled") is not None
+                else True,
             }
         )
         return _obj

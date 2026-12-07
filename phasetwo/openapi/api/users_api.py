@@ -14,8 +14,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr
-from typing import List
+from pydantic import Field, StrictBool, StrictStr
+from typing import List, Optional
 from typing_extensions import Annotated
 from phasetwo.openapi.models.access_token_response import AccessTokenResponse
 from phasetwo.openapi.models.bulk_response_item import BulkResponseItem
@@ -1689,6 +1689,12 @@ class UsersApi:
         self,
         realm: Annotated[StrictStr, Field(description="realm name (not id!)")],
         switch_organization_representation: SwitchOrganizationRepresentation,
+        tokens: Annotated[
+            Optional[StrictBool],
+            Field(
+                description="When false, only switch the active organization and return 204 with no tokens. Defaults to true. Ignored (always 204) when the realm's `switchOrganizationTokensEnabled` setting is false."
+            ),
+        ] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1703,12 +1709,14 @@ class UsersApi:
     ) -> AccessTokenResponse:
         """Switch active organization for authenticated user
 
-        Switch the active organization context for the authenticated user
+        Switch the active organization context for the authenticated user. Returning a token set from this endpoint is deprecated: from the Keycloak 27 release it always returns 204, and clients refresh their tokens through the token endpoint to pick up the new active organization. Call it with `tokens=false` to get that behavior now.
 
         :param realm: realm name (not id!) (required)
         :type realm: str
         :param switch_organization_representation: (required)
         :type switch_organization_representation: SwitchOrganizationRepresentation
+        :param tokens: When false, only switch the active organization and return 204 with no tokens. Defaults to true. Ignored (always 204) when the realm's `switchOrganizationTokensEnabled` setting is false.
+        :type tokens: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1734,6 +1742,7 @@ class UsersApi:
         _param = self._switch_active_organization_serialize(
             realm=realm,
             switch_organization_representation=switch_organization_representation,
+            tokens=tokens,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1742,6 +1751,7 @@ class UsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "AccessTokenResponse",
+            "204": None,
             "400": None,
             "401": None,
             "404": None,
@@ -1760,6 +1770,12 @@ class UsersApi:
         self,
         realm: Annotated[StrictStr, Field(description="realm name (not id!)")],
         switch_organization_representation: SwitchOrganizationRepresentation,
+        tokens: Annotated[
+            Optional[StrictBool],
+            Field(
+                description="When false, only switch the active organization and return 204 with no tokens. Defaults to true. Ignored (always 204) when the realm's `switchOrganizationTokensEnabled` setting is false."
+            ),
+        ] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1774,12 +1790,14 @@ class UsersApi:
     ) -> ApiResponse[AccessTokenResponse]:
         """Switch active organization for authenticated user
 
-        Switch the active organization context for the authenticated user
+        Switch the active organization context for the authenticated user. Returning a token set from this endpoint is deprecated: from the Keycloak 27 release it always returns 204, and clients refresh their tokens through the token endpoint to pick up the new active organization. Call it with `tokens=false` to get that behavior now.
 
         :param realm: realm name (not id!) (required)
         :type realm: str
         :param switch_organization_representation: (required)
         :type switch_organization_representation: SwitchOrganizationRepresentation
+        :param tokens: When false, only switch the active organization and return 204 with no tokens. Defaults to true. Ignored (always 204) when the realm's `switchOrganizationTokensEnabled` setting is false.
+        :type tokens: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1805,6 +1823,7 @@ class UsersApi:
         _param = self._switch_active_organization_serialize(
             realm=realm,
             switch_organization_representation=switch_organization_representation,
+            tokens=tokens,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1813,6 +1832,7 @@ class UsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "AccessTokenResponse",
+            "204": None,
             "400": None,
             "401": None,
             "404": None,
@@ -1831,6 +1851,12 @@ class UsersApi:
         self,
         realm: Annotated[StrictStr, Field(description="realm name (not id!)")],
         switch_organization_representation: SwitchOrganizationRepresentation,
+        tokens: Annotated[
+            Optional[StrictBool],
+            Field(
+                description="When false, only switch the active organization and return 204 with no tokens. Defaults to true. Ignored (always 204) when the realm's `switchOrganizationTokensEnabled` setting is false."
+            ),
+        ] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1845,12 +1871,14 @@ class UsersApi:
     ) -> RESTResponseType:
         """Switch active organization for authenticated user
 
-        Switch the active organization context for the authenticated user
+        Switch the active organization context for the authenticated user. Returning a token set from this endpoint is deprecated: from the Keycloak 27 release it always returns 204, and clients refresh their tokens through the token endpoint to pick up the new active organization. Call it with `tokens=false` to get that behavior now.
 
         :param realm: realm name (not id!) (required)
         :type realm: str
         :param switch_organization_representation: (required)
         :type switch_organization_representation: SwitchOrganizationRepresentation
+        :param tokens: When false, only switch the active organization and return 204 with no tokens. Defaults to true. Ignored (always 204) when the realm's `switchOrganizationTokensEnabled` setting is false.
+        :type tokens: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1876,6 +1904,7 @@ class UsersApi:
         _param = self._switch_active_organization_serialize(
             realm=realm,
             switch_organization_representation=switch_organization_representation,
+            tokens=tokens,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1884,6 +1913,7 @@ class UsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "AccessTokenResponse",
+            "204": None,
             "400": None,
             "401": None,
             "404": None,
@@ -1897,6 +1927,7 @@ class UsersApi:
         self,
         realm,
         switch_organization_representation,
+        tokens,
         _request_auth,
         _content_type,
         _headers,
@@ -1920,6 +1951,9 @@ class UsersApi:
         if realm is not None:
             _path_params["realm"] = realm
         # process the query parameters
+        if tokens is not None:
+            _query_params.append(("tokens", tokens))
+
         # process the header parameters
         # process the form parameters
         # process the body parameter
